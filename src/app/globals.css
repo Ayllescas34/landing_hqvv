@@ -89,3 +89,21 @@ body {
 .leafy-bg {
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f4d3a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
+
+/* Entrada del hero: misma animación que antes, hecha con CSS para que el título se
+   pinte desde el HTML sin esperar a que cargue el JavaScript. */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-fade-up-lg {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-fade-up { animation: hero-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-fade-up-lg { animation: hero-fade-up-lg 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-grow-x { animation: hero-grow-x 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }

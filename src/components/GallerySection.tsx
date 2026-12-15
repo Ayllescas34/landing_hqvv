@@ -114,6 +114,7 @@ export function GallerySection({ images }: { images: GalleryImage[] }) {
                     src={img.image.url}
                     alt={img.image.alt || img.title}
                     fill
+                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 33vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 ) : (
@@ -176,6 +177,7 @@ export function GallerySection({ images }: { images: GalleryImage[] }) {
                     src={lightbox.image.url}
                     alt={lightbox.image.alt || lightbox.title}
                     fill
+                    sizes="(min-width: 896px) 896px, 100vw"
                     className="object-contain"
                   />
                 </div>

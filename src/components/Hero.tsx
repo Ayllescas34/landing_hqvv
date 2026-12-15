@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { MessageCircle, ChevronDown } from 'lucide-react'
 import { buildWhatsAppLink, WA_MESSAGES } from '@/lib/whatsapp'
@@ -31,12 +32,19 @@ export function Hero({ data }: HeroProps) {
     <section
       id="inicio"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={
-        bgImage
-          ? { backgroundImage: `url(${bgImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }
-          : {}
-      }
     >
+      {/* Foto de fondo: optimizada y con prioridad, es lo primero que ve el visitante */}
+      {bgImage && (
+        <Image
+          src={bgImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      )}
+
       {/* Background gradient (shows when no image) */}
       {!bgImage && (
         <div
@@ -65,55 +73,48 @@ export function Hero({ data }: HeroProps) {
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-cormorant text-lavanda text-lg md:text-xl tracking-[0.3em] uppercase mb-6"
+        <p
+          style={{ animationDelay: '0.2s', animationDuration: '0.8s' }}
+          className="hero-fade-up font-cormorant text-lavanda text-lg md:text-xl tracking-[0.3em] uppercase mb-6"
         >
           Antigua Guatemala
-        </motion.p>
+        </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="font-playfair text-white text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+        <h1
+          style={{ animationDelay: '0.4s', animationDuration: '1s' }}
+          className="hero-fade-up-lg font-playfair text-white text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
         >
           {title}
-        </motion.h1>
+        </h1>
 
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="mx-auto mb-6"
-          style={{ width: 80, height: 2, background: 'linear-gradient(90deg, transparent, #B7A5D8, transparent)' }}
+        <div
+          className="hero-grow-x mx-auto mb-6"
+          style={{
+            width: 80,
+            height: 2,
+            background: 'linear-gradient(90deg, transparent, #B7A5D8, transparent)',
+            animationDelay: '0.9s',
+            animationDuration: '0.8s',
+          }}
         />
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="font-cormorant text-white/90 text-2xl md:text-3xl italic mb-4"
+        <p
+          style={{ animationDelay: '1s', animationDuration: '0.8s' }}
+          className="hero-fade-up font-cormorant text-white/90 text-2xl md:text-3xl italic mb-4"
         >
           {subtitle}
-        </motion.p>
+        </p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="text-white/75 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
+        <p
+          style={{ animationDelay: '1.2s', animationDuration: '0.8s' }}
+          className="hero-fade-up text-white/75 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           {description}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+        <div
+          style={{ animationDelay: '1.4s', animationDuration: '0.8s' }}
+          className="hero-fade-up flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
             href={waLink}
@@ -130,7 +131,7 @@ export function Hero({ data }: HeroProps) {
           >
             Ver habitaciones
           </a>
-        </motion.div>
+        </div>
       </div>
 
       {/* Scroll indicator */}

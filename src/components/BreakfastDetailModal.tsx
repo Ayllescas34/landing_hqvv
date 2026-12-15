@@ -70,6 +70,7 @@ export function BreakfastDetailModal({
                   src={breakfast.image.url}
                   alt={breakfast.image.alt || breakfast.name}
                   fill
+                  sizes="(min-width: 704px) 672px, 100vw"
                   className="object-cover"
                 />
               ) : (

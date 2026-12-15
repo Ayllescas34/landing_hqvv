@@ -42,6 +42,7 @@ export function BreakfastInviteSection({ content }: { content?: TeaserContent | 
                 src={content.teaserImage.url}
                 alt={content.teaserImage.alt || title}
                 fill
+                sizes="(min-width: 1024px) 640px, 100vw"
                 className="object-cover"
               />
             ) : (

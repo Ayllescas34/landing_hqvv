@@ -85,6 +85,7 @@ function RoomCard({ room }: { room: Room }) {
             src={imgUrl}
             alt={imgAlt}
             fill
+            sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
         ) : (
