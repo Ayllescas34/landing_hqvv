@@ -2,9 +2,10 @@
 
 import type { Metadata } from 'next'
 
-// Same reasoning as the Home page: Payload initializes the DB on first call,
-// which can exceed the static generation timeout, so this route always renders fresh.
-export const dynamic = 'force-dynamic'
+// Página servida desde la caché de Vercel (ISR): abre rápido aunque el servidor esté
+// "dormido". Se regenera al editar contenido en el panel (ver src/lib/revalidate.ts)
+// y, por seguridad, como máximo cada hora.
+export const revalidate = 3600
 export const maxDuration = 60
 
 import { getPayload, type SanitizedConfig } from 'payload'
@@ -53,8 +54,11 @@ async function getRoomsPageData() {
       rooms: rooms.docs as any[],
       siteSettings: siteSettings as any,
     }
-  } catch {
-    return null
+  } catch (error) {
+    // Lanzar el error hace que Next conserve la última versión buena en caché
+    // (o que el build falle) en lugar de guardar una página sin contenido.
+    console.error('No se pudo cargar el contenido del CMS', error)
+    throw error
   }
 }
 

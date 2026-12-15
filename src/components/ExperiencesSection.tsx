@@ -90,6 +90,7 @@ function ExperienceCard({ exp }: { exp: Experience }) {
             src={exp.image.url}
             alt={exp.image.alt || exp.name}
             fill
+            sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
         ) : (

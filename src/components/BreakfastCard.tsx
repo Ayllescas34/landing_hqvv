@@ -36,6 +36,7 @@ export function BreakfastCard({
             src={breakfast.image.url}
             alt={breakfast.image.alt || breakfast.name}
             fill
+            sizes="(min-width: 640px) 300px, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
         ) : (

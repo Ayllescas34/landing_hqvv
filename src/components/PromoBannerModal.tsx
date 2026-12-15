@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { X, Sparkles } from 'lucide-react'
 import { isExternalUrl, resolveInternalLink } from '@/lib/links'
+import { getActivePromotion } from '@/lib/promotions'
 
 interface Promotion {
   id: string | number
@@ -19,9 +20,16 @@ interface Promotion {
   secondaryButtonText?: string | null
   secondaryButtonUrl?: string | null
   displayMode?: 'always' | 'once' | 'manual' | null
+  active?: boolean | null
+  startDate?: string | null
+  endDate?: string | null
+  order?: number | null
 }
 
-export function PromoBannerModal({ promotion }: { promotion?: Promotion | null }) {
+export function PromoBannerModal({ promotions }: { promotions?: Promotion[] | null }) {
+  // Se elige en el navegador con la fecha actual: la página está cacheada, así que
+  // las fechas de inicio y fin de cada promoción se respetan al momento de la visita.
+  const promotion = useMemo(() => getActivePromotion(promotions ?? []), [promotions])
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -165,6 +173,7 @@ export function PromoBannerModal({ promotion }: { promotion?: Promotion | null }
                   src={promotion.image.url}
                   alt={promotion.image.alt || promotion.title}
                   fill
+                  sizes="(min-width: 768px) 448px, 100vw"
                   className="object-cover"
                 />
               ) : (

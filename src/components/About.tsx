@@ -74,6 +74,7 @@ export function About({ data }: { data?: AboutData | null }) {
                       src={item.image.url}
                       alt={item.image.alt || 'Hotel Quinta Vista Verde'}
                       fill
+                      sizes="(min-width: 1024px) 320px, 50vw"
                       className="object-cover"
                     />
                   )}

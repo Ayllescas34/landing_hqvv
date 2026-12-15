@@ -1,10 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-// Never pre-render during build: Payload initializes the DB (migrations) on
-// first call, which exceeds Next.js's 60s static generation timeout.
-// The page renders fresh on every request, which is correct for CMS content.
-export const dynamic = 'force-dynamic'
-// Allow up to 60s on the first request — Payload runs DB migrations on cold start
+// Página servida desde la caché de Vercel (ISR): abre rápido aunque el servidor esté
+// "dormido". Se regenera al editar contenido en el panel (ver src/lib/revalidate.ts)
+// y, por seguridad, como máximo cada hora.
+export const revalidate = 3600
 export const maxDuration = 60
 
 import { getPayload, type SanitizedConfig } from 'payload'
@@ -20,7 +19,6 @@ import { LocationSection } from '@/components/LocationSection'
 import { ContactSection } from '@/components/ContactSection'
 import { BreakfastInviteSection } from '@/components/BreakfastInviteSection'
 import { PromoBannerModal } from '@/components/PromoBannerModal'
-import { getActivePromotion } from '@/lib/promotions'
 
 async function getSiteData() {
   try {
@@ -64,14 +62,16 @@ async function getSiteData() {
       aboutContent: aboutContent as any,
       breakfastsContent: breakfastsContent as any,
     }
-  } catch {
-    return null
+  } catch (error) {
+    // Lanzar el error hace que Next conserve la última versión buena en caché
+    // (o que el build falle) en lugar de guardar una página sin contenido.
+    console.error('No se pudo cargar el contenido del CMS', error)
+    throw error
   }
 }
 
 export default async function HomePage() {
   const data = await getSiteData()
-  const activePromotion = getActivePromotion(data?.promotions ?? [])
 
   return (
     <main>
@@ -85,7 +85,7 @@ export default async function HomePage() {
       <ReviewsSection reviews={data?.reviews ?? []} settings={data?.siteSettings} />
       <LocationSection settings={data?.siteSettings} />
       <ContactSection settings={data?.siteSettings} />
-      <PromoBannerModal promotion={activePromotion} />
+      <PromoBannerModal promotions={data?.promotions ?? []} />
     </main>
   )
 }

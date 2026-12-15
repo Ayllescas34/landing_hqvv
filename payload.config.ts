@@ -22,6 +22,7 @@ import { SiteSettings } from './src/globals/SiteSettings'
 import { HeroContent } from './src/globals/HeroContent'
 import { AboutContent } from './src/globals/AboutContent'
 import { BreakfastsContent } from './src/globals/BreakfastsContent'
+import { withRevalidate, withRevalidateGlobal } from './src/lib/revalidate'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -43,18 +44,21 @@ export default buildConfig({
   },
   collections: [
     Users,
-    Media,
-    Rooms,
-    Breakfasts,
-    BreakfastCategories,
-    ALaCarteBreakfasts,
-    IncludedBreakfasts,
-    Promotions,
-    Gallery,
-    Experiences,
-    Reviews,
+    // Todo lo que se muestra en el sitio regenera las páginas cacheadas al editarse.
+    ...[
+      Media,
+      Rooms,
+      Breakfasts,
+      BreakfastCategories,
+      ALaCarteBreakfasts,
+      IncludedBreakfasts,
+      Promotions,
+      Gallery,
+      Experiences,
+      Reviews,
+    ].map(withRevalidate),
   ],
-  globals: [SiteSettings, HeroContent, AboutContent, BreakfastsContent],
+  globals: [SiteSettings, HeroContent, AboutContent, BreakfastsContent].map(withRevalidateGlobal),
   editor: lexicalEditor(),
   secret: payloadSecret,
   typescript: {
@@ -81,7 +85,9 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
+      // Las imágenes se sirven directo desde la CDN del Blob (son públicas), sin pasar
+      // por una función de Payload en cada carga.
+      collections: { media: { disablePayloadAccessControl: true } },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],

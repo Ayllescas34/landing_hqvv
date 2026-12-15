@@ -63,6 +63,7 @@ export function IncludedBreakfastBlock({
               src={content.includedImage.url}
               alt={content.includedImage.alt || title}
               fill
+              sizes="(min-width: 1024px) 640px, 100vw"
               className="object-cover"
             />
           ) : (

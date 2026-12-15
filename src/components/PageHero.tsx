@@ -51,41 +51,38 @@ export function PageHero({ eyebrow, title, description, backgroundImage }: PageH
         </motion.div>
 
         <div className="text-center max-w-3xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-cormorant text-lavanda text-lg md:text-xl tracking-[0.3em] uppercase mb-5"
+          <p
+            style={{ animationDelay: '0.1s', animationDuration: '0.8s' }}
+            className="hero-fade-up font-cormorant text-lavanda text-lg md:text-xl tracking-[0.3em] uppercase mb-5"
           >
             {eyebrow}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-playfair text-white text-4xl md:text-6xl font-bold leading-tight mb-6"
+          <h1
+            style={{ animationDelay: '0.2s', animationDuration: '0.9s' }}
+            className="hero-fade-up-lg font-playfair text-white text-4xl md:text-6xl font-bold leading-tight mb-6"
           >
             {title}
-          </motion.h1>
+          </h1>
 
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mx-auto mb-6"
-            style={{ width: 80, height: 2, background: 'linear-gradient(90deg, transparent, #B7A5D8, transparent)' }}
+          <div
+            className="hero-grow-x mx-auto mb-6"
+            style={{
+              width: 80,
+              height: 2,
+              background: 'linear-gradient(90deg, transparent, #B7A5D8, transparent)',
+              animationDelay: '0.5s',
+              animationDuration: '0.8s',
+            }}
           />
 
           {description && (
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
+            <p
+              style={{ animationDelay: '0.6s', animationDuration: '0.8s' }}
+              className="hero-fade-up text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
             >
               {description}
-            </motion.p>
+            </p>
           )}
         </div>
       </div>
